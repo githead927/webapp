@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BGMI IGQ 2025 — Player FAQ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg:        #0b0d12;
+    --surface:   #13161f;
+    --card:      #1a1e2b;
+    --border:    #252a3a;
+    --accent:    #f5a623;
+    --accent2:   #e05c2a;
+    --text:      #e8eaf0;
+    --muted:     #7c859e;
+    --warn-bg:   #1e1208;
+    --warn-border:#f5a623;
+    --danger:    #e05c2a;
+    --green:     #38c97a;
+    --radius:    12px;
+    --radius-sm: 8px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    line-height: 1.65;
+    min-height: 100vh;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(135deg, #0b0d12 0%, #12172a 60%, #1a1208 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 56px 20px 48px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 70% 60% at 50% 0%, rgba(245,166,35,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-eyebrow {
+    display: inline-block;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: rgba(245,166,35,0.1);
+    border: 1px solid rgba(245,166,35,0.3);
+    padding: 4px 14px;
+    border-radius: 999px;
+    margin-bottom: 18px;
+  }
+  .hero h1 {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: clamp(2rem, 6vw, 3.4rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: 0.02em;
+    color: #fff;
+  }
+  .hero h1 span { color: var(--accent); }
+  .hero-sub {
+    margin-top: 12px;
+    color: var(--muted);
+    font-size: 14px;
+    max-width: 520px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .hero-dates {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 20px;
+    background: rgba(245,166,35,0.08);
+    border: 1px solid rgba(245,166,35,0.25);
+    border-radius: 999px;
+    padding: 6px 18px;
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+  }
+  .hero-dates .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); display: inline-block; animation: pulse 1.6s ease-in-out infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.5;transform:scale(.8)} }
+
+  /* ── QUICK STATS ── */
+  .stats-bar {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 24px 20px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+  }
+  .stat-pill {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 8px 18px;
+    font-size: 13px;
+    color: var(--text);
+  }
+  .stat-pill .val {
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 17px;
+    color: var(--accent);
+  }
+  .stat-pill .lbl { color: var(--muted); }
+
+  /* ── LAYOUT ── */
+  .container { max-width: 980px; margin: 0 auto; padding: 40px 16px 60px; }
+
+  /* ── SECTION HEADERS ── */
+  .section-label {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 14px;
+    padding-left: 2px;
+  }
+
+  /* ── FAQ CATEGORIES ── */
+  .category { margin-bottom: 44px; }
+  .cat-title {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 10px;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .cat-title .icon { font-size: 1rem; opacity: .8; }
+
+  /* ── FAQ CARD ── */
+  .faq-grid {
+    display: grid;
+    gap: 12px;
+    grid-template-columns: 1fr;
+  }
+
+  @media (min-width: 700px) {
+    .faq-grid.two-col { grid-template-columns: 1fr 1fr; }
+  }
+
+  .faq-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: border-color .2s, transform .15s;
+  }
+  .faq-card:hover { border-color: rgba(245,166,35,0.4); transform: translateY(-1px); }
+
+  .faq-q {
+    padding: 14px 16px;
+    font-weight: 600;
+    font-size: 14px;
+    color: #fff;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    cursor: pointer;
+    user-select: none;
+    position: relative;
+  }
+  .faq-q .num {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--accent);
+    min-width: 26px;
+    line-height: 1.2;
+  }
+  .faq-q .arrow {
+    margin-left: auto;
+    font-size: 11px;
+    color: var(--muted);
+    padding-left: 8px;
+    transition: transform .25s;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .faq-card.open .faq-q .arrow { transform: rotate(180deg); }
+
+  .faq-a {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height .35s ease, padding .25s;
+    font-size: 14px;
+    color: #c2c7d8;
+  }
+  .faq-card.open .faq-a { max-height: 600px; }
+  .faq-a-inner {
+    padding: 0 16px 16px 52px;
+    border-top: 1px solid var(--border);
+    padding-top: 12px;
+  }
+
+  .faq-a ul { padding-left: 18px; margin-top: 6px; }
+  .faq-a ul li { margin-bottom: 4px; }
+
+  /* ── BADGE CHIPS ── */
+  .chip {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 9px;
+    border-radius: 999px;
+    margin-top: 6px;
+    margin-right: 4px;
+  }
+  .chip-no  { background: rgba(224,92,42,0.15); color: var(--danger); border: 1px solid rgba(224,92,42,0.3); }
+  .chip-yes { background: rgba(56,201,122,0.12); color: var(--green);  border: 1px solid rgba(56,201,122,0.3); }
+  .chip-info{ background: rgba(245,166,35,0.1);  color: var(--accent); border: 1px solid rgba(245,166,35,0.3); }
+
+  /* ── HIGHLIGHT BOX ── */
+  .highlight-box {
+    background: rgba(245,166,35,0.06);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    padding: 10px 14px;
+    margin-top: 8px;
+    font-size: 13px;
+    color: #d4aa5c;
+  }
+
+  /* ── RULES CALLOUT ── */
+  .rules-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 10px;
+    margin-bottom: 44px;
+  }
+  .rule-block {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .rule-block .r-icon { font-size: 22px; }
+  .rule-block .r-val {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1;
+  }
+  .rule-block .r-lbl { font-size: 12px; color: var(--muted); }
+
+  /* ── ELIGIBILITY TABLE ── */
+  .elig-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 12px;
+    font-size: 14px;
+  }
+  .elig-table th {
+    text-align: left;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .elig-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid rgba(37,42,58,0.6);
+    color: var(--text);
+    vertical-align: middle;
+  }
+  .elig-table tr:last-child td { border-bottom: none; }
+  .elig-table .badge {
+    background: rgba(56,201,122,0.12);
+    color: var(--green);
+    border-radius: 6px;
+    padding: 2px 9px;
+    font-weight: 600;
+    font-size: 13px;
+  }
+
+  /* ── WARNING BANNER ── */
+  .warning-banner {
+    background: var(--warn-bg);
+    border: 1px solid var(--warn-border);
+    border-radius: var(--radius);
+    padding: 20px 22px;
+    margin-top: 40px;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+  .warning-banner .w-icon { font-size: 24px; flex-shrink: 0; margin-top: 1px; }
+  .warning-banner .w-body {}
+  .warning-banner .w-title {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .warning-banner .w-text { font-size: 13px; color: #c2a45e; line-height: 1.6; }
+  .warning-banner .w-text strong { color: var(--accent); }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 20px;
+    color: var(--muted);
+    font-size: 12px;
+    border-top: 1px solid var(--border);
+  }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+
+  /* ── MOBILE TWEAKS ── */
+  @media (max-width: 480px) {
+    .hero { padding: 40px 16px 36px; }
+    .stats-bar { gap: 8px; padding: 16px 12px; }
+    .stat-pill { padding: 6px 12px; }
+    .container { padding: 28px 12px 48px; }
+    .faq-a-inner { padding-left: 36px; }
+    .rules-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── HERO ── -->
+<div class="hero">
+  <div class="hero-eyebrow">BGMI Season 2025</div>
+  <h1>In-Game <span>Qualifiers</span><br>Player FAQ</h1>
+  <p class="hero-sub">Everything you need to know before queueing up for IGQ — eligibility, rules, maps, and more.</p>
+  <div class="hero-dates"><span class="dot"></span> IGQ Period: 26 June – 30 June 2025</div>
+</div>
+
+<!-- ── QUICK STATS ── -->
+<div class="stats-bar">
+  <div class="stat-pill"><span class="val">15</span><span class="lbl">Max Matches</span></div>
+  <div class="stat-pill"><span class="val">10</span><span class="lbl">Best Counted</span></div>
+  <div class="stat-pill"><span class="val">1,024</span><span class="lbl">Teams Qualify</span></div>
+  <div class="stat-pill"><span class="val">4</span><span class="lbl">Players / Team</span></div>
+</div>
+
+<!-- ── MAIN ── -->
+<div class="container">
+
+  <!-- AT A GLANCE -->
+  <p class="section-label">At a Glance</p>
+  <div class="rules-grid">
+    <div class="rule-block">
+      <div class="r-icon">🎮</div>
+      <div class="r-val">Lvl 35+</div>
+      <div class="r-lbl">Min Account Level</div>
+    </div>
+    <div class="rule-block">
+      <div class="r-icon">🏆</div>
+      <div class="r-val">Plat I+</div>
+      <div class="r-lbl">Min Rank Required</div>
+    </div>
+    <div class="rule-block">
+      <div class="r-icon">🗺️</div>
+      <div class="r-val">TPP Only</div>
+      <div class="r-lbl">Classic Ranked Mode</div>
+    </div>
+    <div class="rule-block">
+      <div class="r-icon">📍</div>
+      <div class="r-val">Erangel & Miramar</div>
+      <div class="r-lbl">Allowed Maps</div>
+    </div>
+  </div>
+
+  <!-- ELIGIBILITY -->
+  <div class="category">
+    <p class="section-label">Eligibility</p>
+    <div class="cat-title"><span class="icon">🎯</span> Account & Team Requirements</div>
+    <table class="elig-table" style="background:var(--card);border-radius:var(--radius);overflow:hidden;border:1px solid var(--border);">
+      <thead>
+        <tr><th>Requirement</th><th>Minimum</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Account Level</td><td><span class="badge">Level 35</span></td></tr>
+        <tr><td>In-Game Rank</td><td><span class="badge">Platinum I</span></td></tr>
+        <tr><td>Team Size</td><td><span class="badge">4 Players</span></td></tr>
+        <tr><td>Device</td><td><span class="badge">Mobile Only</span></td></tr>
+        <tr><td>Game Mode</td><td><span class="badge">Classic Ranked TPP</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- MATCHES & SCORING -->
+  <div class="category">
+    <p class="section-label">Matches & Scoring</p>
+    <div class="cat-title"><span class="icon">📊</span> How Points Work</div>
+    <div class="faq-grid two-col">
+
+      <div class="faq-card open">
+        <div class="faq-q" onclick="toggle(this)">
+          <span class="num">Q</span>
+          <span>How many matches can a team play?</span>
+          <span class="arrow">▼</span>
+        </div>
+        <div class="faq-a">
+          <div class="faq-a-inner">
+            Teams can play up to <strong>15 eligible Classic matches</strong> during the IGQ window.<br>
+            <div class="highlight-box">Only your <strong>best 10 matches</strong> count — so don't stress if a few games go badly.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-card open">
+        <div class="faq-q" onclick="toggle(this)">
+          <span class="num">Q</span>
+          <span>How are teams ranked?</span>
+          <span class="arrow">▼</span>
+        </div>
+        <div class="faq-a">
+          <div class="faq-a-inner">
+            Rankings are based on your best 10 matches, using:
+            <ul>
+              <li>Placement points</li>
+              <li>Number of finishes (kills)</li>
+              <li>Other in-game statistics</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-card open">
+        <div class="faq-q" onclick="toggle(this)">
+          <span class="num">Q</span>
+          <span>How are ties resolved?</span>
+          <span class="arrow">▼</span>
+        </div>
+        <div class="faq-a">
+          <div class="faq-a-inner">
+            Ties may be broken using:
+            <ul>
+              <li>Total finishes</li>
+              <li>Survival time</li>
+              <li>Accuracy</li>
+              <li>Other stats as decided by KRAFTON</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-card open">
+        <div class="faq-q" onclick="toggle(this)">
+          <span class="num">Q</span>
+          <span>Can all 15 matches be played in one day?</span>
+          <span class="arrow">▼</span>
+        </div>
+        <div class="faq-a">
+          <div class="faq-a-inner">
+            <span class="chip chip-yes">✓ YES</span><br>
+            Yes — all 15 matches can be played in a single day, as long as they are completed within the <strong>official IGQ period (June 26–30)</strong>.
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-card open">
+        <div class="faq-q" onclick="toggle(this)">
+          <span class="num">Q</span>
+          <span>Which maps and mode are allowed?</span>
+          <span class="arrow">▼</span>
+        </div>
+        <div class="faq-a">
+          <div class="faq-a-inner">
+            Only these count:<br>
+            <span class="chip chip-info">Erangel</span>
+            <span class="chip chip-info">Miramar</span>
+            <span class="chip chip-info">TPP Ranked</span>
+            <br><br>
+            Standard Classic matches in <strong>Classic Ranked Mode (TPP)</strong> only. Other maps and modes do not count.
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-card open">
+        <div class="faq-q" onclick="toggle(this)">
+          <span class="num">Q</span>
+          <span>How many teams advance?</span>
+          <span class="arrow">▼</span>
+        </div>
+        <div class="faq-a">
+          <div class="faq-a-inner">
+            A total of <strong>1,024 teams</strong> will advance to Round 1 of the next stage.
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- PLAYER RULES -->
+  <div class="category">
+    <p class="section-label">Player Rules</p>
+    <div class="cat-title"><span class="icon">⚠️</span> What You Cannot Change or Do</div>
+    <div class="faq-grid">
+
+      <div class="faq-card open">
+        <div class="faq-q" onclick="toggle(this)">
+          <span class="num">Q</span>
+          <span>Can players change accounts, IGN, or teammates during IGQ?</span>
+          <span class="arrow">▼</span>
+        </div>
+        <div class="faq-a">
+          <div class="faq-a-inner">
+            <span class="chip chip-no">✗ NO</span><br>
+            Throughout IGQ, every player must use:
+            <ul>
+              <li>The same registered BGMI account</li>
+              <li>The same IGN submitted during registration</li>
+              <li>The same four registered teammates</li>
+            </ul>
+            <div class="highlight-box">⚠️ Changing any of these may cause matches to be <strong>invalidated</strong>.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-card open">
+        <div class="faq-q" onclick="toggle(this)">
+          <span class="num">Q</span>
+          <span>Are substitute players allowed?</span>
+          <span class="arrow">▼</span>
+        </div>
+        <div class="faq-a">
+          <div class="faq-a-inner">
+            <span class="chip chip-no">✗ NO</span><br>
+            No substitute players are allowed. All matches must be played by the <strong>same four registered players</strong>.
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-card open">
+        <div class="faq-q" onclick="toggle(this)">
+          <span class="num">Q</span>
+          <span>Can players change outfits or use Ghillie Suits?</span>
+          <span class="arrow">▼</span>
+        </div>
+        <div class="faq-a">
+          <div class="faq-a-inner">
+            <span class="chip chip-no">✗ NO</span><br>
+            Players should <strong>keep the same outfit setup</strong> throughout IGQ and must <strong>not equip or use Ghillie Suits</strong>. Doing so may create verification issues.
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-card open">
+        <div class="faq-q" onclick="toggle(this)">
+          <span class="num">Q</span>
+          <span>Can players leave after being eliminated?</span>
+          <span class="arrow">▼</span>
+        </div>
+        <div class="faq-a">
+          <div class="faq-a-inner">
+            <span class="chip chip-no">✗ NO</span><br>
+            Players should <strong>remain in the match</strong> until it is fully completed and results are recorded. Leaving early may affect match verification.
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-card open">
+        <div class="faq-q" onclick="toggle(this)">
+          <span class="num">Q</span>
+          <span>Are iPads, tablets, or emulators allowed?</span>
+          <span class="arrow">▼</span>
+        </div>
+        <div class="faq-a">
+          <div class="faq-a-inner">
+            <span class="chip chip-no">✗ NO</span><br>
+            IGQ matches must be played on <strong>supported mobile phones only</strong>. Tablets and emulators are strictly prohibited.
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-card open">
+        <div class="faq-q" onclick="toggle(this)">
+          <span class="num">Q</span>
+          <span>What if the whole team leaves from Spawn Island?</span>
+          <span class="arrow">▼</span>
+        </div>
+        <div class="faq-a">
+          <div class="faq-a-inner">
+            Teams are <strong>strongly advised not to leave</strong> the match from Spawn Island after matchmaking is completed. Exiting before the aircraft phase or having the entire team leave early may cause the match to be treated as <strong>invalid or create verification issues</strong>.
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-card open">
+        <div class="faq-q" onclick="toggle(this)">
+          <span class="num">Q</span>
+          <span>Can teams change their Playing 4 on the tournament website?</span>
+          <span class="arrow">▼</span>
+        </div>
+        <div class="faq-a">
+          <div class="faq-a-inner">
+            Teams are <strong>strongly advised not to swap players</strong> in their designated Playing 4 once IGQ begins. Maintaining the same registered Playing 4 throughout helps avoid discrepancies during verification.<br><br>
+            If substitutions are permitted under the official rulebook, follow the <strong>organizer's prescribed procedure</strong>.
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- CONSEQUENCES -->
+  <div class="category">
+    <p class="section-label">Consequences</p>
+    <div class="cat-title"><span class="icon">🚫</span> Violations & Penalties</div>
+    <div class="faq-grid two-col">
+
+      <div class="faq-card open">
+        <div class="faq-q" onclick="toggle(this)">
+          <span class="num">Q</span>
+          <span>What if a player doesn't meet eligibility requirements?</span>
+          <span class="arrow">▼</span>
+        </div>
+        <div class="faq-a">
+          <div class="faq-a-inner">
+            The team may become <strong>ineligible</strong>, and its matches may not be considered during the verification process.
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-card open">
+        <div class="faq-q" onclick="toggle(this)">
+          <span class="num">Q</span>
+          <span>What if a team breaks rules or a player gets banned?</span>
+          <span class="arrow">▼</span>
+        </div>
+        <div class="faq-a">
+          <div class="faq-a-inner">
+            KRAFTON may take the following actions:
+            <ul>
+              <li>Review the matches</li>
+              <li>Invalidate results</li>
+              <li>Deduct points</li>
+              <li>Disqualify the team</li>
+            </ul>
+            A <strong>banned account</strong> may also make the entire team ineligible.
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- DISCLAIMER -->
+  <div class="warning-banner">
+    <div class="w-icon">⚠️</div>
+    <div class="w-body">
+      <div class="w-title">Unofficial Information — For Reference Only</div>
+      <div class="w-text">
+        This page is <strong>NOT an official BGMI or KRAFTON document</strong>. It has been created to help players understand the IGQ rules in a clear and easy-to-read format. The information here is based on publicly available guidelines but may not reflect the latest updates or the complete official rulebook.<br><br>
+        <strong>This is not a final verdict, official announcement, or legally binding document.</strong> Always refer to the official BGMI or KRAFTON tournament page for the most accurate and up-to-date rules before participating.
+      </div>
+    </div>
+  </div>
+
+</div><!-- /container -->
+
+<footer>
+  Made for players, by a player fan. Not affiliated with BGMI or KRAFTON. &nbsp;·&nbsp; For official rules, visit the BGMI tournament portal.
+</footer>
+
+<script>
+  function toggle(el) {
+    const card = el.closest('.faq-card');
+    card.classList.toggle('open');
+  }
+  // All open by default — clicking will close/open
+</script>
+</body>
+</html>
